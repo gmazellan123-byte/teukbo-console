@@ -1,0 +1,10 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.gmazellan.teukbo"
+    compileSdk 35
+    defaultConfig { applicationId "com.gmazellan.teukbo"; minSdk 24; targetSdk 35; versionCode 1; versionName "1.0" }
+    buildTypes { release { minifyEnabled false; signingConfig null } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { checkReleaseBuilds false }
+}
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0" }
