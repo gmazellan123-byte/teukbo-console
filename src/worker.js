@@ -258,9 +258,9 @@ async function here(env, g) {
 }
 async function calendar(env, g, land, city) {
   const n = new Date(Date.now() + 324e5 - 15 * 60e3), h = n.getUTCHours(), b = h < 2 ? 23 : h - (h - 2) % 3; if (h < 2) n.setUTCDate(n.getUTCDate() - 1);
-  const short = kept(env, `cal:${g}:${ymd(n)}${pad(b)}`, 14400, async () => {
+  const short = kept(env, `cal2:${g}:${ymd(n)}${pad(b)}`, 14400, async () => {
     const it = await fcstCall(env, g, ymd(n), pad(b) + "00", 1500), D = {};
-    for (const {fcstDate:d, fcstTime:t, category:c, fcstValue:v} of it) { const o = (D[d] ||= {d, h:{}}), q = (o.h[t.slice(0, 2)] ||= {}); if (c === "TMN") o.lo = +v; else if (c === "TMX") o.hi = +v; else if (c === "TMP") q.t = +v; else if (c === "SKY") q.s = +v; else if (c === "PTY") q.p = +v; else if (c === "POP") q.r = +v; else if (c === "WSD") q.w = +v; else if (c === "REH") q.e = +v; else if ((c === "SNO" || c === "PCP") && !/없음/.test(v)) { const k = c === "SNO" ? "snow" : "rain"; o[k] = Math.round(((o[k] || 0) + (/미만/.test(v) ? 0 : parseFloat(v) || 0)) * 10) / 10; } }
+    for (const {fcstDate:d, fcstTime:t, category:c, fcstValue:v} of it) { const o = (D[d] ||= {d, h:{}}), q = (o.h[t.slice(0, 2)] ||= {}); if (c === "TMN") o.lo = +v; else if (c === "TMX") o.hi = +v; else if (c === "TMP") q.t = +v; else if (c === "SKY") q.s = +v; else if (c === "PTY") q.p = +v; else if (c === "POP") q.r = +v; else if (c === "WSD") q.w = +v; else if (c === "REH") q.e = +v; else if ((c === "SNO" || c === "PCP") && /[mc]m/.test(v)) { const k = c === "SNO" ? "snow" : "rain"; o[k] = Math.round(((o[k] || 0) + (/미만/.test(v) ? 0 : parseFloat(v) || 0)) * 10) / 10; } }
     return Object.values(D).filter(o => Object.keys(o.h).length > 3 || Object.values(D)[0] === o).map(o => ({...o, h:Object.entries(o.h).sort().map(([k, v]) => ({h:+k, ...v}))}));
   });
   /* 중기예보(4~10일)는 별도 활용신청이 필요. 없으면 단기예보만 */
