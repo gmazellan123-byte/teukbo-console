@@ -44,7 +44,8 @@ def app():return re.findall(r'POST_NOTIFICATIONS: granted=(\w+)',sh('shell','dum
 def press(k):
     sh('logcat','-c');ev("go('menu')");time.sleep(1.5)
     x=ev("(()=>{const r=$('push').getBoundingClientRect(),v=window.visualViewport,q=devicePixelRatio;return [r.x+r.width/2,r.y+r.height/2,q,screen.height-innerHeight]})()")
-    top=sh('shell','dumpsys','window','|','grep','-m1','statusBars');bar=43 if x[3]>20 else 0
+    top=sh('shell','dumpsys','window','|','grep','-m1','statusBars');bar=43 if isinstance(x,list) and x[3]>20 else 0
+    if not isinstance(x,list):print('  화면 연결 안 됨',x);crash();return
     sh('shell','input','tap',str(int(x[0]*x[2])),str(int((x[1]+bar)*x[2])))
     for s in (1,2,3,5):
         time.sleep(1.5 if s<5 else 4);r=re.findall(r'(?:topResumedActivity|ResumedActivity).*?(\S+/\S+)',sh('shell','dumpsys','activity','activities'));print('   ',s,r[:1])
@@ -61,9 +62,9 @@ def pref(k):
 NAT="JSON.stringify({perm:Notification.permission,nat:!!nat(),allow:allow(),subbed,checked:$('push').checked,msg:$('pushst').textContent,test:$('test').textContent,tab})"
 print('--- 크롬에서 이 주소의 알림을 차단해 둠')
 sh('shell','am','start','-a','android.intent.action.VIEW','-d',U,C);time.sleep(20);tap('Allow while visiting the site','No thanks','Use without an account',tries=3);time.sleep(5)
-ev("(()=>{Notification.requestPermission()})()");time.sleep(5);tap('Block','Never allow','Don.t allow',tries=2);time.sleep(3);print('차단',ev("Notification.permission"))
+ev("(()=>{Notification.requestPermission()})()");time.sleep(5);tap('Block','Never allow','Don.t allow','No thanks',tries=2);time.sleep(3);print('차단',ev("Notification.permission"))
 sh('shell','input','keyevent','HOME');sh('shell','am','force-stop',C)
-print('--- 앱에서 허용 안 함으로 시작');start();time.sleep(8);tap("Don.t allow",tries=3);time.sleep(20);tap('Allow while visiting the site',tries=1);time.sleep(5)
+print('--- 앱에서 허용 안 함으로 시작');sh('logcat','-c');start();time.sleep(8);crash();tap("Don.t allow",tries=3);time.sleep(20);tap('Allow while visiting the site',tries=1);time.sleep(5)
 print('1',app(),ev(NAT));shot('off')
 print('--- 스위치 누르고 허용');press('ask');tap('Allow',tries=3);time.sleep(16);print('2',app(),ev(NAT));shot('on')
 def notif():

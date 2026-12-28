@@ -1,4 +1,5 @@
 # 앱이 크롬 없이 직접 알림을 울리는지 확인합니다
+# 1.5 재확인
 # 새 화면이 배포된 뒤 시작
 mkdir -p /tmp/out; O=/tmp/out; P=com.gmazellan.teukbo
 adb root; sleep 3; adb wait-for-device
