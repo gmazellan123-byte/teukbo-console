@@ -54,8 +54,13 @@ print('sdk',sh('shell','getprop','ro.build.version.sdk').strip(),'chrome',sh('sh
 sh('shell','cmd','overlay','enable-exclusive','--category','com.android.internal.systemui.navbar.threebutton')
 start();time.sleep(8);tap("Don.t allow",tries=2);time.sleep(22);tap('Allow while visiting the site','Allow');time.sleep(6)
 print('1 앱 알림 거부로 시작',app(),ev(STATE))
-print('  웹에서만 허용',ev("Promise.race([Notification.requestPermission(),new Promise(r=>setTimeout(()=>r('wait'),3000))])"));tap('Allow',tries=2);time.sleep(4);ev("checkPush()");time.sleep(5);print('2',app(),ev(STATE))
-print('  알림 보냄',ev(TEST));time.sleep(6);print('3 등록이 지워진 상태',app(),ev(STATE))
-for n_ in (1,2,3):
-    print('누름',n_);press('press%d'%n_);tap('Allow','허용',tries=1);time.sleep(12);print('  결과',app(),ev(STATE));crash()
-print('직접 요청',ev("Promise.race([Notification.requestPermission(),new Promise(r=>setTimeout(()=>r('wait'),3000))])"));shot('direct');tap('Allow',tries=1);time.sleep(4);ev("checkPush()");time.sleep(5);print('4',ev(STATE));print('  시험',ev(TEST));time.sleep(6);notes();print('5',ev(STATE))
+def go_(k,ans='Allow'):
+    print('누름',k);press('p'+k);tap(ans,tries=2);time.sleep(9);print('  결과',app(),ev(STATE));crash()
+go_('1켜기')
+print('  시험',ev(TEST));time.sleep(6);notes()
+go_('2끄기','없음');go_('3다시켜기','없음')
+sh('shell','input','keyevent','HOME');sh('shell','pm','revoke',P,PERM);sh('shell','pm','clear-permission-flags',P,PERM,'user-set','user-fixed');sh('shell','am','force-stop',P);sh('shell','am','force-stop','com.android.chrome');time.sleep(2);start();time.sleep(16)
+print('4 앱 알림이 꺼진 뒤 다시 열기',app(),ev(STATE));go_('5켜기')
+print('  시험',ev(TEST));time.sleep(6);notes()
+sh('shell','am','force-stop',P);sh('shell','am','force-stop','com.android.chrome');time.sleep(2);start();time.sleep(14);print('6 다시 열기',ev(STATE))
+ev("(async()=>{const s=await getSub();if(s)await post('/api/unsub',{endpoint:s.endpoint})})()")
