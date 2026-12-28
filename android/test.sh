@@ -1,4 +1,4 @@
-# 크롬 앱 전체 알림이 꺼진 휴대폰에서 [알림 받기]를 눌러 봅니다
+# 크롬에 차단 기록이 남은 휴대폰에서 알림을 살립니다
 # 새 화면이 배포된 뒤 시작
 mkdir -p /tmp/out; O=/tmp/out; P=com.gmazellan.teukbo
 adb root; sleep 3; adb wait-for-device

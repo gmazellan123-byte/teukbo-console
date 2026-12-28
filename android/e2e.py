@@ -53,18 +53,24 @@ def crash():print('  충돌:',[l[:170] for l in sh('logcat','-d','-b','crash').s
 print('sdk',sh('shell','getprop','ro.build.version.sdk').strip(),'chrome',sh('shell','dumpsys','package','com.android.chrome').split('versionName=')[1][:14])
 sh('shell','cmd','overlay','enable-exclusive','--category','com.android.internal.systemui.navbar.threebutton')
 C='com.android.chrome'
-def chromeN():return re.findall(r'POST_NOTIFICATIONS: granted=(\w+)',sh('shell','dumpsys','package',C))
-def bar(v):return v if isinstance(v,list) else [300,200,3,60]
-sh('shell','pm','revoke',C,PERM);sh('shell','pm','set-permission-flags',C,PERM,'user-set','user-fixed');print('크롬 알림 끔',chromeN())
-start();time.sleep(8);tap('Allow',tries=2);time.sleep(22);tap('Allow while visiting the site','Allow',tries=2);time.sleep(6)
-print('1',app(),chromeN(),ev(STATE));shot('first')
+U='https://teukbo-console.gmazellan123.workers.dev/'
+def ui():
+    sh('shell','uiautomator','dump','/sdcard/u.xml');return [t for t in re.findall(r'text="([^"]+)"',sh('shell','cat','/sdcard/u.xml')) if len(t)<90][:22]
+print('--- 크롬에서 먼저 차단')
+sh('shell','am','start','-a','android.intent.action.VIEW','-d',U,C);time.sleep(15);tap('Allow while visiting the site','No thanks',tries=2);time.sleep(5)
+print(ev(STATE));ev("(()=>{Notification.requestPermission()})()");time.sleep(5);shot('block');tap('Block','Never allow','Don.t allow',tries=2);time.sleep(3);print('차단 후',ev(STATE))
+sh('shell','input','keyevent','HOME');sh('shell','am','force-stop',C)
+def launch(k):
+    start();time.sleep(8);tap('Allow',tries=2);time.sleep(18);print(k,app(),ev(STATE),ev("String(twa())"));shot(k)
+launch('A앱실행')
 for q in (1,2):
-    print('누름',q);press('p%d'%q);time.sleep(8);shot('after%d'%q);tap('없음',tries=1);print('  결과',app(),chromeN(),ev(STATE));crash()
-sh('shell','am','start','-a','android.settings.CHANNEL_NOTIFICATION_SETTINGS','--es','android.provider.extra.APP_PACKAGE',C,'--es','android.provider.extra.CHANNEL_ID','sites');time.sleep(4);shot('channel');tap('없음',tries=1)
-sh('shell','am','start','-a','android.settings.APP_NOTIFICATION_SETTINGS','--es','android.provider.extra.APP_PACKAGE',C);time.sleep(4);shot('chromeset')
-sh('shell','pm','clear-permission-flags',C,PERM,'user-set','user-fixed');sh('shell','pm','grant',C,PERM);print('크롬 알림 켬',chromeN())
-sh('shell','input','keyevent','HOME');sh('shell','am','force-stop',P);sh('shell','am','force-stop',C);time.sleep(2);start();time.sleep(16)
-print('2 다시 열기',ev(STATE));shot('re');s_=ev(STATE)
-if '"subbed":true' not in str(s_):press('p3');tap('Allow',tries=2);time.sleep(9);print('  눌러서 켬',ev(STATE))
+    print('누름',q);press('p%d'%q);tap('Allow',tries=1);time.sleep(14);print('  결과',app(),ev(STATE));shot('q%d'%q)
+print('--- 앱만 지우고 다시 설치');sh('uninstall',P);sh('shell','am','force-stop',C);sh('install','android/teukbo-console.apk');launch('B재설치')
+print('--- 앱 지우고, 크롬 사이트 초기화, 다시 설치');sh('uninstall',P);sh('shell','am','force-stop',C)
+sh('shell','am','start','-a','android.intent.action.VIEW','-d','chrome://version',C);time.sleep(6)
+print(sh('shell','am','start','-n',C+'/org.chromium.chrome.browser.settings.SettingsActivity','--es','show_fragment','org.chromium.components.browser_ui.site_settings.AllSiteSettings')[-200:]);time.sleep(5);shot('all');print(ui())
+tap('teukbo-console.gmazellan123.workers.dev','gmazellan123.workers.dev',tries=2);time.sleep(3);shot('site');print(ui())
+if tap('Delete &amp; reset','Delete and reset','Clear &amp; reset','Delete data and reset permissions',tries=2):time.sleep(3);shot('confirm');print(ui());tap('Delete &amp; reset','Delete','Clear &amp; reset',tries=2);time.sleep(3);print(ui())
+sh('shell','am','force-stop',C);sh('install','android/teukbo-console.apk');launch('C초기화후')
 print('  시험',ev(TEST));time.sleep(6);notes()
 ev("(async()=>{const s=await getSub();if(s)await post('/api/unsub',{endpoint:s.endpoint})})()")
