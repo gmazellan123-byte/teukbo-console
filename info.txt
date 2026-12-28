@@ -1,0 +1,36 @@
+sdk 36 chrome 134.0.6998.135
+--- 크롬에서 먼저 차단
+  누름: Allow while visiting the site
+{"perm":"default","sub":null,"subbed":false,"checked":false,"testHidden":false,"msg":"화면이 꺼져 있어도 알려 드립니다."}
+  누름: Block
+차단 후 {"perm":"denied","sub":null,"subbed":false,"checked":false,"testHidden":false,"msg":"휴대폰 설정 → 애플리케이션 → EHS 특보경보 → 알림을 켠 뒤 앱을 다시 열어 주세요."}
+  누름: Allow
+A앱실행 ['true'] {"perm":"granted","sub":"fcm.googleapis.com","subbed":true,"checked":true,"testHidden":false,"msg":"화면이 꺼져 있어도 알려 드립니다.","app":true} true
+누름 1
+    1 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+    2 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+    3 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+    5 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+  대화상자 글자: []
+  결과 ['true'] {"perm":"granted","sub":null,"subbed":false,"checked":false,"testHidden":false,"msg":"화면이 꺼져 있어도 알려 드립니다.","app":true}
+누름 2
+    1 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+    2 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+    3 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+    5 ['com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity']
+  대화상자 글자: ['EHS 특보경보', 'EHS 특보경보', '22시 30분 확인', '뒤로', '메뉴', '휴대폰 알림 켜짐', '알림 받기', '화면이 꺼져 있어도 알려 드립니다.', '알림 받기 화면이 꺼져 있어도 알려 드립니다.', '예비특보도 알림', '특보가 나오기 전 미리 알려 드립니다.', '예비특보도 알림 특보가 나오기 전 미리 알려 드립니다.', '해제도 알림', '해제 안내문을 바로 보낼 수 있습니다.']
+  결과 ['true'] {"perm":"granted","sub":"fcm.googleapis.com","subbed":true,"checked":true,"testHidden":false,"msg":"화면이 꺼져 있어도 알려 드립니다.","app":true}
+--- 앱만 지우고 다시 설치
+  누름: Allow
+B재설치 ['true'] {"perm":"granted","sub":"fcm.googleapis.com","subbed":true,"checked":true,"testHidden":false,"msg":"화면이 꺼져 있어도 알려 드립니다.","app":true} true
+--- 앱 지우고, 크롬 사이트 초기화, 다시 설치
+Starting: Intent { cmp=com.android.chrome/org.chromium.chrome.browser.settings.SettingsActivity (has extras) }
+
+['Mon, Dec 28', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Gmail']
+  대화상자 글자: ['Mon, Dec 28', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Gmail']
+['Mon, Dec 28', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Gmail']
+  대화상자 글자: ['Mon, Dec 28', 'Gmail', 'Photos', 'YouTube', 'Phone', 'Messages', 'Chrome', 'Gmail']
+  누름: Allow
+C초기화후 ['true'] {"perm":"granted","sub":"fcm.googleapis.com","subbed":true,"checked":true,"testHidden":false,"msg":"화면이 꺼져 있어도 알려 드립니다.","app":true} true
+  시험 보냈습니다. 곧 도착합니다 / 화면이 꺼져 있어도 알려 드립니다.
+  알림창: [('com.gmazellan.teukbo', '알림이 정상으로 연결됐습니다'), ('com.android.chrome', 'Running in Chrome')]
