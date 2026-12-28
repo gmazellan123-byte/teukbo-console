@@ -3,7 +3,7 @@ package com.gmazellan.teukbo;
 import androidx.browser.trusted.TrustedWebActivityDisplayMode;
 import com.google.androidbrowserhelper.trusted.LauncherActivity;
 
-/** 특보콘솔 웹앱을 크롬 엔진으로 전체화면에 띄웁니다. */
+/** EHS 특보경보 웹앱을 크롬 엔진으로 전체화면에 띄웁니다. */
 public class Main extends LauncherActivity {
     @Override
     protected TrustedWebActivityDisplayMode getDisplayMode() {
