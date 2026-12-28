@@ -2,7 +2,7 @@
 mkdir -p /tmp/out; O=/tmp/out; P=com.gmazellan.teukbo
 adb root; sleep 3; adb wait-for-device
 adb shell 'echo "chrome --no-first-run --disable-fre --no-default-browser-check" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome
-adb install -r android/teukbo-console.apk
+curl -sL -o /tmp/old.apk https://raw.githubusercontent.com/gmazellan123-byte/teukbo-console/ab48374/android/teukbo-console.apk; adb install /tmp/old.apk
 for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb shell pm grant com.android.chrome android.permission.$p; done
 adb shell settings put secure immersive_mode_confirmations confirmed
 pip install -q websocket-client; adb logcat -c
