@@ -290,12 +290,14 @@ async function calendar(env, g, land, city) {
     return Object.values(D).filter(o => Object.keys(o.h).length > 3 || Object.values(D)[0] === o).map(o => ({...o, h:Object.entries(o.h).sort().map(([k, v]) => ({h:+k, ...v}))}));
   }, `cal-last:${g}`, 129600);
   /* 중기예보(4~10일)는 별도 활용신청이 필요. 없으면 단기예보만 */
-  const m = new Date(Date.now() + 324e5 - 20 * 60e3), mh = m.getUTCHours(), base = new Date(m); if (mh < 6) base.setUTCDate(base.getUTCDate() - 1);
-  const fc = ymd(base) + (mh >= 6 && mh < 18 ? "0600" : "1800"), mid = kept(env, `mid:${land}:${city}:${fc}`, 50000, async () => {
+  /* 06시·18시 발표. 새 발표분이 아직 안 올라온 시간에는 직전 발표분을 씁니다 */
+  const m = new Date(Date.now() + 324e5), mh = m.getUTCHours(), at = k => { const o = new Date(m), s = (mh >= 18 ? 1 : mh >= 6 ? 0 : -1) - k; o.setUTCDate(o.getUTCDate() + Math.floor(s / 2)); return [o, ymd(o) + (s % 2 ? "1800" : "0600")]; };
+  const issue = ([base, fc]) => kept(env, `mid:${land}:${city}:${fc}`, 50000, async () => {
     const [[l], [t]] = await Promise.all([["getMidLandFcst", land], ["getMidTa", city]].map(([f, id]) => kma(env, "MidFcstInfoService/" + f, {numOfRows:"10", regId:id, tmFc:fc}))), out = [];
     for (let i = 3; i <= 10; i++) { const am = l["wf" + i + "Am"] || l["wf" + i], pm = l["wf" + i + "Pm"] || l["wf" + i], lo = t["taMin" + i], hi = t["taMax" + i]; if (!am) continue; out.push({d:ymd(new Date(+base + i * 864e5)), am, pm, ra:l["rnSt" + i + "Am"] ?? l["rnSt" + i], rp:l["rnSt" + i + "Pm"] ?? l["rnSt" + i], lo:lo == null || lo === "" ? null : +lo, hi:hi == null || hi === "" ? null : +hi}); }
     if (!out.length) throw new Error("중기예보가 비어 있습니다"); return out;
   });
+  const mid = issue(at(0)).catch(() => issue(at(1)));
   const [x, y] = await Promise.allSettled([short, mid]); if (x.status === "rejected" && y.status === "rejected") throw x.reason;
   return {short:x.value || [], mid:y.value || [], midErr:y.status === "rejected" ? String(y.reason.message || y.reason) : ""};
 }
