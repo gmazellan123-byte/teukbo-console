@@ -18,6 +18,18 @@ public class Ask extends Activity {
         return Build.VERSION.SDK_INT < 24 || ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).areNotificationsEnabled();
     }
 
+    /** 열 앱은 고정입니다. 설치돼 있지 않으면 Play 스토어의 해당 화면을 엽니다. */
+    static final String OMNI = "com.douzone.bizbox.klago.app.erp10";
+    private void omni() {
+        try {
+            Intent i = getPackageManager().getLaunchIntentForPackage(OMNI);
+            if (i == null) i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + OMNI));
+            startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception e) {
+            android.widget.Toast.makeText(this, "OmniEsol 앱을 열지 못했습니다", android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void done() {
         if (on()) startActivity(new Intent(this, Main.class).setAction(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         finish();
@@ -44,6 +56,7 @@ public class Ask extends Activity {
             finish();
             return;
         }
+        if (u != null && "omni".equals(u.getHost())) { omni(); finish(); return; }   /* 안내문을 붙여넣을 OmniEsol 열기 */
         if (state != null) { away = state.getBoolean("away"); return; }
         if (on()) done();
         else if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 1);

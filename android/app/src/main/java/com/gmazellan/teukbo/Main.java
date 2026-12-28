@@ -39,7 +39,7 @@ public class Main extends LauncherActivity {
     /** 화면이 이 휴대폰의 번호와 앱 알림 허용 여부를 알 수 있게 주소에 붙입니다. */
     @Override
     protected Uri getLaunchingUrl() {
-        return super.getLaunchingUrl().buildUpon().appendQueryParameter("d", Watch.id(this)).appendQueryParameter("n", Notify.on(Notify.channel(this)) ? "1" : "0")
+        return super.getLaunchingUrl().buildUpon().appendQueryParameter("d", Watch.id(this)).appendQueryParameter("v", "7").appendQueryParameter("n", Notify.on(Notify.channel(this)) ? "1" : "0")
             .appendQueryParameter("l", String.valueOf(Watch.prefs(this).getLong("last", 0))).build();
     }
 
