@@ -71,14 +71,14 @@ def notif():
     x=sh('shell','dumpsys','notification','--noredact');a=x.split('NotificationRecord(')[1:];print('  알림창:',[(re.search(r'pkg=(\S+)',q).group(1),(re.search(r'android\.title=\w+ \((.*?)\)',q) or [0,'?'])[1],(re.search(r'channel=NotificationChannel\S*|mImportance=\d|importance=\d',q) or [''])[0]) for q in a if 'teukbo' in q[:200]])
 print('3 시험 버튼',ev("(async()=>{$('test').click();await new Promise(r=>setTimeout(r,2500));return $('test').textContent})()"));time.sleep(5);notif();print('  앞에 뜬 화면',re.findall(r'topResumedActivity.*?(\S+/\S+)',sh('shell','dumpsys','activity','activities'))[:1]);shot('test');crash()
 print('4 알람 울리기 뒤 앱 닫고 화면 끔',ev("(async()=>{go('home');runTest(0);await new Promise(r=>setTimeout(r,1500));return $('tstp').textContent})()"))
-sh('shell','input','keyevent','HOME');sh('shell','am','force-stop',C);sh('shell','am','kill',P);sh('shell','input','keyevent','SLEEP');time.sleep(35);notif()
+sh('shell','input','keyevent','HOME');time.sleep(2);sh('shell','am','kill',C);sh('shell','am','kill',P);sh('shell','input','keyevent','SLEEP');time.sleep(35);notif()
 sh('shell','input','keyevent','WAKEUP');time.sleep(2);shot('lock');sh('shell','wm','dismiss-keyguard');time.sleep(1);sh('shell','cmd','statusbar','expand-notifications');time.sleep(3);shot('panel')
-tap('\\[시험\\] 한파경보 발표',tries=2);time.sleep(16);print('5 알림을 누르면',ev("[tab,$('ctitle').textContent,$('msg').value.slice(0,60)].join(' / ')"));shot('open')
+tap('\\[시험\\] 한파경보 발표',tries=2);time.sleep(18);print('5 알림을 누르면',ev("[tab,$('ctitle').textContent,$('msg').value.slice(0,60)].join(' / ')"));shot('open')
 print('6 자동 확인',time.strftime('%H:%M:%S'),'last',pref('last'));print('  예약',[l.strip()[:120] for l in sh('shell','dumpsys','alarm').splitlines() if 'teukbo' in l and ('Watch' in l or 'ELAPSED' in l)][:3],'| 예비',len([l for l in sh('shell','dumpsys','jobscheduler').splitlines() if 'teukbo/.Keep' in l]))
-a0=pref('last');sh('shell','input','keyevent','HOME');sh('shell','am','force-stop',C);sh('shell','am','kill',P);sh('shell','input','keyevent','SLEEP')
-for k in range(9):
+a0=pref('last');sh('shell','input','keyevent','HOME');time.sleep(2);sh('shell','am','kill',C);sh('shell','am','kill',P);sh('shell','input','keyevent','SLEEP')
+for k in range(12):
     time.sleep(45)
     if pref('last')!=a0:break
 print('  화면 끈 채',(k+1)*45,'초 안에 다시 확인함' if pref('last')!=a0 else '초 동안 확인 없음',a0,'→',pref('last'));sh('shell','input','keyevent','WAKEUP');sh('shell','wm','dismiss-keyguard')
 sh('shell','am','broadcast','-a','android.intent.action.BOOT_COMPLETED','-p',P);time.sleep(6);crash()
-start();time.sleep(14);print('7 다시 열기',ev(NAT));ev("(async()=>{await post('/api/dev',{d:nat(),on:false,zones:[],opt:{}})})()")
+sh('shell','am','force-stop',P);sh('shell','am','force-stop',C);time.sleep(2);start();time.sleep(16);print('7 다시 열기',ev(NAT));ev("(async()=>{await post('/api/dev',{d:nat(),on:false,zones:[],opt:{}})})()")
