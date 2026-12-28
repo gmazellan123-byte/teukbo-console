@@ -1,0 +1,12 @@
+sdk 37 chrome 157.0.8103.50
+
+  누름: Allow while visiting the site
+1 복사 전 ["cmp","안내문 복사",true,"7",749,749]
+  꺼진 버튼을 눌렀을 때 ['com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity']
+2 복사 후 ["cmp","복사됐습니다",false,"7",749,749]
+3 설치된 경우 ['com.douzone.bizbox.klago.app.erp10/android.app.Activity']
+  충돌: []
+4 뒤로 ['com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity'] ["cmp","복사됐습니다",false,"7",749,749]
+5 설치 안 된 경우 ['com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity'] ['https://play.google.com/store/apps/details?id=com.douzone.bizbox.klago.app.erp10', 'https://teukbo-console.gmazellan123.workers.dev/', 'https://teukbo-console.gmazellan123.workers.dev/sw.js']
+  충돌: []
+6 뒤로 ['com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabActivity']
