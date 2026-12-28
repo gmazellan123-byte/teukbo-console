@@ -1,3 +1,4 @@
+# 가상 기기에서 설치·업데이트·실행을 확인합니다
 set -x
 mkdir -p /tmp/out; O=/tmp/out; P=com.gmazellan.teukbo; U=https://teukbo-console.gmazellan123.workers.dev
 adb root; sleep 3; adb wait-for-device
