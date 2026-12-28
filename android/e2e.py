@@ -38,16 +38,24 @@ from PIL import Image
 def look(k):
     shot(k);im=Image.open(f'{O}{n:02d}_{k}.png').convert('RGB');W,H=im.size;col=lambda y:'#%02x%02x%02x'%im.getpixel((14,y))
     print(' ',k,(W,H),'위',[col(y) for y in (3,50,100,130)],'아래',[col(H-y) for y in (3,30,60)],ev("JSON.stringify([innerHeight,screen.height,getComputedStyle(document.documentElement).getPropertyValue('--pb'),$('nav').offsetHeight,$('home').scrollHeight-$('home').clientHeight])"))
+
+PERM='android.permission.POST_NOTIFICATIONS'
+def app():return re.findall(r'POST_NOTIFICATIONS: granted=(\w+)',sh('shell','dumpsys','package',P))
+def press(k):
+    sh('logcat','-c');ev("go('menu')");time.sleep(1.5)
+    x=ev("(()=>{const r=$('push').getBoundingClientRect(),v=window.visualViewport,q=devicePixelRatio;return [r.x+r.width/2,r.y+r.height/2,q,screen.height-innerHeight]})()")
+    top=sh('shell','dumpsys','window','|','grep','-m1','statusBars');bar=43 if x[3]>20 else 0
+    sh('shell','input','tap',str(int(x[0]*x[2])),str(int((x[1]+bar)*x[2])))
+    for s in (1,2,3,5):
+        time.sleep(1.5 if s<5 else 4);r=re.findall(r'(?:topResumedActivity|ResumedActivity).*?(\S+/\S+)',sh('shell','dumpsys','activity','activities'));print('   ',s,r[:1])
+    shot(k)
+def crash():print('  충돌:',[l[:170] for l in sh('logcat','-d','-b','crash').splitlines() if 'teukbo' in l or 'Exception' in l][:6])
 print('sdk',sh('shell','getprop','ro.build.version.sdk').strip(),'chrome',sh('shell','dumpsys','package','com.android.chrome').split('versionName=')[1][:14])
-start();time.sleep(8);tap('Allow','허용',tries=2);time.sleep(22);tap('Allow while visiting the site','Allow');time.sleep(8)
-print('1 이전 1.3',ev(STATE));look('old')
-sh('shell','input','keyevent','HOME');print('업데이트',sh('install','-r','android/teukbo-console.apk').strip()[-7:]);start();time.sleep(15)
-print('2 업데이트 직후',ev(STATE));look('new')
-sh('shell','am','force-stop',P);sh('shell','am','force-stop','com.android.chrome');time.sleep(2);start();time.sleep(16)
-print('3 완전히 닫았다 열기',re.findall(r'versionName=\S+',sh('shell','dumpsys','package',P)),ev(STATE));look('home')
-for t in ('cal','menu'):ev("go('"+t+"')");time.sleep(1);look(t)
-ev("$('nNew').click()");time.sleep(1);look('cmp')
-print('4 시험 알림',ev("go('menu')"),ev(TEST));time.sleep(5);notes()
-print('5 5초 뒤',ev("(async()=>{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(!s)return 'none';const r=await fetch('/api/test',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:s.endpoint,sample:{i:0,title:'한파경보 발표',body:'시험'}})});return r.status})()"))
-sh('shell','input','keyevent','HOME');sh('shell','am','force-stop',P);sh('shell','am','kill','com.android.chrome');sh('shell','input','keyevent','SLEEP');time.sleep(25);notes();sh('shell','input','keyevent','WAKEUP');sh('shell','wm','dismiss-keyguard')
-start();time.sleep(12);ev("(async()=>{const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();if(s)await fetch('/api/unsub',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({endpoint:s.endpoint})})})()")
+sh('shell','cmd','overlay','enable-exclusive','--category','com.android.internal.systemui.navbar.threebutton')
+start();time.sleep(8);tap("Don.t allow",tries=2);time.sleep(22);tap('Allow while visiting the site','Allow');time.sleep(6)
+print('1 앱 알림 거부로 시작',app(),ev(STATE))
+print('  웹에서만 허용',ev("Promise.race([Notification.requestPermission(),new Promise(r=>setTimeout(()=>r('wait'),3000))])"));tap('Allow',tries=2);time.sleep(4);ev("checkPush()");time.sleep(5);print('2',app(),ev(STATE))
+print('  알림 보냄',ev(TEST));time.sleep(6);print('3 등록이 지워진 상태',app(),ev(STATE))
+for n_ in (1,2,3):
+    print('누름',n_);press('press%d'%n_);tap('Allow','허용',tries=1);time.sleep(12);print('  결과',app(),ev(STATE));crash()
+print('직접 요청',ev("Promise.race([Notification.requestPermission(),new Promise(r=>setTimeout(()=>r('wait'),3000))])"));shot('direct');tap('Allow',tries=1);time.sleep(4);ev("checkPush()");time.sleep(5);print('4',ev(STATE));print('  시험',ev(TEST));time.sleep(6);notes();print('5',ev(STATE))

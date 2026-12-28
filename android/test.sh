@@ -1,8 +1,8 @@
-# 업데이트 뒤 화면 채움과 알림 유지를 확인합니다
+# 알림이 거부된 상태에서 [알림 받기]를 눌러 봅니다
 mkdir -p /tmp/out; O=/tmp/out; P=com.gmazellan.teukbo
 adb root; sleep 3; adb wait-for-device
 adb shell 'echo "chrome --no-first-run --disable-fre --no-default-browser-check" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome
-curl -sL -o /tmp/old.apk https://raw.githubusercontent.com/gmazellan123-byte/teukbo-console/3bc8d71/android/teukbo-console.apk; adb install /tmp/old.apk
+adb install android/teukbo-console.apk
 adb shell wm size 1080x2520; adb shell wm density 480; adb shell cmd overlay enable-exclusive --category com.android.internal.display.cutout.emulation.hole
 for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb shell pm grant com.android.chrome android.permission.$p; done
 adb shell settings put secure immersive_mode_confirmations confirmed; adb shell settings put global hide_error_dialogs 1
