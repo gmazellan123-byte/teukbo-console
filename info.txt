@@ -1,0 +1,22 @@
+sdk 36 chrome 133.0.6943.137
+ 
+[ ] com.android.internal.display.cutout.emulation.corner
+[ ] com.android.internal.display.cutout.emulation.double
+[ ] com.android.internal.display.cutout.emulation.hole
+[ ] com.android.internal.display.cutout.emulation.tall
+[ ] com.android.internal.display.cutout.emulation.emu01
+[ ] com.android.internal.display.cutout.emulation.waterfall
+
+hole 
+  대화상자 글자: ["teukbo-console.gmazellan123.workers.dev wants to use your device's location", 'Allow while visiting the site', 'Allow this time', 'Never allow']
+hole 1 {"top":"0px","bottom":"0px","ih":915,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
+hole 3 {"top":"0px","bottom":"0px","ih":915,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
+hole 0 {"top":"0px","bottom":"0px","ih":866,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
+hole 9 {"top":"0px","bottom":"0px","ih":842,"sh":915,"dpr":2.625,"modes":["standalone"]} []
+hole 11 {"top":"0px","bottom":"0px","ih":915,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
+tall 
+tall 1 {"top":"0px","bottom":"0px","ih":915,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
+tall 3 {"top":"0px","bottom":"0px","ih":915,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
+tall 0 {"top":"0px","bottom":"0px","ih":866,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
+tall 9 {"top":"0px","bottom":"0px","ih":842,"sh":915,"dpr":2.625,"modes":["standalone"]} []
+tall 11 {"top":"0px","bottom":"0px","ih":915,"sh":915,"dpr":2.625,"modes":["fullscreen"]} []
