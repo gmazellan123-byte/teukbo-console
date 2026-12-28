@@ -1,4 +1,4 @@
-# 가상 기기에서 알림이 켜진 채 유지되고 닫힌 상태에서도 오는지 확인합니다
+# 고장 난 1.1에서 업데이트해도 알림이 살아나는지 확인합니다
 mkdir -p /tmp/out; O=/tmp/out; P=com.gmazellan.teukbo
 adb root; sleep 3; adb wait-for-device
 adb shell 'echo "chrome --no-first-run --disable-fre --no-default-browser-check" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome
