@@ -4,8 +4,11 @@ from playwright.sync_api import sync_playwright
 NAMES={'서울','인천','수원','용인','이동묵리','화성','평택','천안','아산','대전','세종','세종금남','청주','이천','보개','안성','오산','송탄','기흥구갈','처인역삼','향남','전의','고덕','성거'}
 out={'cols':None,'rows':{},'all':{}}
 with sync_playwright() as p:
-    b=p.chromium.launch();g=b.new_page(viewport={'width':1300,'height':900});g.goto('https://data.kma.go.kr/normals/table.do',timeout=90000);g.wait_for_timeout(6000)
-    S=g.locator('select');print(g.title(),g.evaluate("()=>[...document.querySelectorAll('select')].map(s=>s.id+' '+(s.offsetParent!==null)+' '+[...s.options].slice(0,12).map(o=>o.text).join('/')).join('\\n')"))
+    b=p.chromium.launch();g=b.new_page(viewport={'width':1300,'height':900});
+    for q in range(4):
+        try:g.goto('https://data.kma.go.kr/normals/table.do',timeout=60000,wait_until='domcontentloaded');g.wait_for_selector('select',timeout=20000);g.wait_for_timeout(8000);break
+        except Exception as e:print('다시',q,str(e)[:80]);g.wait_for_timeout(5000)
+    print(g.title(),g.evaluate("()=>[...document.querySelectorAll('select')].map(s=>s.id+' '+(s.offsetParent!==null)+' '+[...s.options].slice(0,12).map(o=>o.text).join('/')).join('\\n')"))
     def pick(text):
         g.evaluate("t=>{for(const s of document.querySelectorAll('select')){if(s.offsetParent===null)continue;const o=[...s.options].find(o=>o.text.trim()===t);if(o){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));if(window.jQuery)jQuery(s).trigger('change');return}}}",text)
     READ="()=>{const h=[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.innerText.trim())));return h.flat().filter(r=>r.length>=8&&/^\\d+$/.test(r[0])).map(r=>r.join('\\t')).join('\\n')}"
