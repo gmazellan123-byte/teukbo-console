@@ -5,18 +5,18 @@ NAMES={'서울','인천','수원','용인','이동묵리','화성','평택','천
 out={'cols':None,'rows':{},'all':{}}
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1300,'height':900});g.goto('https://data.kma.go.kr/normals/table.do',timeout=90000);g.wait_for_timeout(6000)
-    S=g.locator('select');info=g.evaluate("[...document.querySelectorAll('select')].map(s=>[s.id,s.name,s.offsetParent!==null,[...s.options].slice(0,12).map(o=>o.value+'='+o.text)])");print(json.dumps(info,ensure_ascii=False)[:2500])
+    S=g.locator('select');print(g.title(),g.evaluate("()=>[...document.querySelectorAll('select')].map(s=>s.id+' '+(s.offsetParent!==null)+' '+[...s.options].slice(0,12).map(o=>o.text).join('/')).join('\\n')"))
     def pick(text):
         g.evaluate("t=>{for(const s of document.querySelectorAll('select')){if(s.offsetParent===null)continue;const o=[...s.options].find(o=>o.text.trim()===t);if(o){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));if(window.jQuery)jQuery(s).trigger('change');return}}}",text)
-    READ="()=>{const h=[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.innerText.trim())));return h.flat().filter(r=>r.length>=8&&/^\\d+$/.test(r[0]))}"
+    READ="()=>{const h=[...document.querySelectorAll('table')].map(t=>[...t.rows].map(r=>[...r.cells].map(c=>c.innerText.trim())));return h.flat().filter(r=>r.length>=8&&/^\\d+$/.test(r[0])).map(r=>r.join('\\t')).join('\\n')}"
     pick('순별 평년값');g.wait_for_timeout(4000)
     for m in range(1,13):
         for k in ('상순','중순','하순'):
             pick(f'{m}월');g.wait_for_timeout(300);pick(k);g.wait_for_timeout(300)
             g.get_by_text('조회',exact=True).last.click();g.wait_for_timeout(2500)
-            R=g.evaluate(READ);lab=g.evaluate("()=>(document.body.innerText.match(/평년값: 30년[^\\n]*/)||[''])[0]")
+            R=[l.split('\t') for l in (g.evaluate(READ) or '').split('\n') if l];lab=g.evaluate("()=>(document.body.innerText.match(/평년값: 30년[^\\n]*/)||[''])[0]")
             print(m,k,len(R),lab)
             if not out['all']:out['all']={r[0]:r[1] for r in R}
             out['rows'][f'{m}{k}']={'label':lab,'v':{r[0]:r[1:8] for r in R if r[1] in NAMES}}
-    out['cols']=g.evaluate("()=>[...document.querySelectorAll('th')].map(x=>x.innerText.trim())")
+    out['cols']=g.evaluate("()=>[...document.querySelectorAll('th')].map(x=>x.innerText.trim()).join('|')")
 json.dump(out,open('/tmp/out/normals.json','w'),ensure_ascii=False)
