@@ -27,7 +27,8 @@ import org.json.JSONObject;
 /** 5분마다 서버에 새 특보가 있는지 직접 물어보고 알림을 띄웁니다. 크롬의 알림 허용과 무관합니다. */
 public class Watch extends BroadcastReceiver {
     static final String HOME = "https://teukbo-console.gmazellan123.workers.dev";
-    private static final long EVERY = 5 * 60_000L;
+    /* 안드로이드가 예약을 조금씩 늦추므로 4분으로 걸어 실제로는 약 5분 간격이 되게 합니다 */
+    private static final long EVERY = 4 * 60_000L;
     private static final Object LOCK = new Object();
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("watch", Context.MODE_PRIVATE); }
@@ -129,7 +130,7 @@ public class Watch extends BroadcastReceiver {
         NotificationManager nm = Notify.channel(c);
         String title = m.optString("title"), body = m.optString("body"), url = m.optString("url", "/");
         if (!url.startsWith("/")) url = "/";
-        int f = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0), key = ids.optString(0).hashCode();
+        int f = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0), key = url.equals("/") || url.startsWith("/?t=") ? 1 : ids.optString(0).hashCode();
         PendingIntent open = PendingIntent.getActivity(c, key, new Intent(c, Main.class).setAction(Intent.ACTION_VIEW).setData(Uri.parse(HOME + url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), f);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, Notify.ID) : new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
         b.setSmallIcon(R.drawable.ic_note).setLargeIcon(BitmapFactory.decodeResource(c.getResources(), R.drawable.splash)).setColor(0xFF122F6B)
