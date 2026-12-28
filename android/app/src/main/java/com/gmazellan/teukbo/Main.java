@@ -8,7 +8,7 @@ import androidx.browser.trusted.TrustedWebActivityDisplayMode;
 import com.google.androidbrowserhelper.trusted.LauncherActivity;
 import com.google.androidbrowserhelper.trusted.TwaLauncher;
 
-/** EHS 특보경보 웹앱을 크롬 엔진으로 전체화면에 띄웁니다. */
+/** EHS 특보경보 웹앱을 크롬 엔진으로 주소창 없이 띄웁니다. */
 public class Main extends LauncherActivity {
     private static final String CHROME = "com.android.chrome";
 
@@ -44,7 +44,7 @@ public class Main extends LauncherActivity {
 
     @Override
     protected TrustedWebActivityDisplayMode getDisplayMode() {
-        // 상태표시줄·탐색 막대를 숨기고 카메라 구멍 옆까지 화면을 채웁니다(1 = SHORT_EDGES).
-        return new TrustedWebActivityDisplayMode.ImmersiveMode(true, 1);
+        // 완전 전체화면은 일부 휴대폰에서 카메라 줄이 회색으로 비어, 상태표시줄을 남색으로 채우는 방식을 씁니다.
+        return new TrustedWebActivityDisplayMode.DefaultMode();
     }
 }
