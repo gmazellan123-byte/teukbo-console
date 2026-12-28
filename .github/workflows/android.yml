@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths: ["android/**", ".github/workflows/android.yml"]
-permissions: { contents: read }
+permissions: { contents: write }
+concurrency: android
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,5 +16,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.11.1" }
       - run: gradle -p android assembleRelease --no-daemon
-      - uses: actions/upload-artifact@v4
-        with: { name: unsigned, path: android/app/build/outputs/apk/release/*.apk }
+      - name: 결과를 임시 브랜치에 저장
+        run: |
+          mkdir /tmp/out && cp android/app/build/outputs/apk/release/*.apk /tmp/out/unsigned.apk
+          cd /tmp/out && git init -q -b android-out && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "build ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" android-out
