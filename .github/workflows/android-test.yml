@@ -1,9 +1,9 @@
 name: 가상 기기에서 앱 실행 확인
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["android/*.apk", ".github/workflows/android-test.yml", "android/test.sh"]
+  #push:
+  #  branches: [main]
+  #  paths: ["android/*.apk", ".github/workflows/android-test.yml", "android/test.sh"]
 permissions: { contents: write }
 jobs:
   test:
