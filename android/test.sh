@@ -1,5 +1,5 @@
 # 여는 방법에 상관없이 아래 메뉴가 보이는지 확인합니다
-# 원인 측정
+# 고친 뒤 확인
 # 새 화면이 배포된 뒤 시작
 mkdir -p /tmp/out; O=/tmp/out; P=com.gmazellan.teukbo
 adb root; sleep 3; adb wait-for-device
