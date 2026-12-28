@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "teukbo-console",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // 저장소는 배포할 때 자동으로 만들어집니다
+  "kv_namespaces": [{ "binding": "KV" }],
+  // 5분마다 기상청 특보 확인
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true }
+}

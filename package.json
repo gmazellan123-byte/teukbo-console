@@ -1,0 +1,12 @@
+{
+  "name": "teukbo-console",
+  "version": "1.0.0",
+  "private": true,
+  "description": "기상특보 알림과 안전보건 안내문 작성",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "devDependencies": { "wrangler": "^4.45.0" },
+  "cloudflare": { "bindings": {
+    "KMA_KEY": { "description": "공공데이터포털(data.go.kr)의 일반 인증키를 붙여넣으세요." },
+    "KV": { "description": "특보 상태와 알림 받을 휴대폰을 저장합니다. 그대로 두면 됩니다." }
+  } }
+}
