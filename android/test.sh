@@ -7,6 +7,7 @@ for p in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION POST_NOTIFICATIONS; do adb 
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell cmd connectivity airplane-mode disable; adb shell svc wifi enable; adb shell svc data enable
 for i in $(seq 1 30); do adb shell ping -c1 -W2 teukbo-console.gmazellan123.workers.dev >/dev/null 2>&1 && break; [ $i = 12 ] && { adb shell svc wifi disable; sleep 3; adb shell svc wifi enable; }; sleep 3; done; echo "net $i"
+sleep 40; adb shell settings put global hide_error_dialogs 1
 pip install -q websocket-client; adb logcat -c
 timeout 600 python3 android/e2e.py > $O/info.txt 2>&1
 adb logcat -d | grep -iE "teukbo|TWA|TrustedWeb|gcm|fcm|PushMess|cr_Notif|cr_Perm|FATAL" | tail -80 > $O/log.txt
