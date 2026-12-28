@@ -60,6 +60,10 @@ public class Watch extends BroadcastReceiver {
     /** 예약이 끊기지 않게 15분 간격의 예비 확인도 걸어 둡니다. 재부팅 뒤에도 유지됩니다. */
     static void start(Context c) {
         after(c, EVERY, -1);
+        try { job(c); } catch (RuntimeException e) { android.util.Log.w("teukbo", "예비 확인을 걸지 못함", e); }
+    }
+
+    private static void job(Context c) {
         JobScheduler j = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         boolean has = false;
         for (JobInfo i : j.getAllPendingJobs()) if (i.getId() == 1) has = true;
