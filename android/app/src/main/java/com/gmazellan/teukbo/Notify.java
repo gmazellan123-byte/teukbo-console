@@ -10,7 +10,7 @@ import com.google.androidbrowserhelper.trusted.DelegationService;
 
 /** 크롬이 받은 특보 알림을 앱 이름으로, 화면 위에 뜨는 중요 알림으로 보여 줍니다. */
 public class Notify extends DelegationService {
-    private static final String ID = "teukbo";
+    static final String ID = "teukbo";
 
     static NotificationManager channel(Context c) {
         NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -24,7 +24,7 @@ public class Notify extends DelegationService {
         return m;
     }
 
-    private static boolean on(NotificationManager m) {
+    static boolean on(NotificationManager m) {
         if (Build.VERSION.SDK_INT < 24) return true;
         if (!m.areNotificationsEnabled()) return false;
         return Build.VERSION.SDK_INT < 26 || m.getNotificationChannel(ID).getImportance() != NotificationManager.IMPORTANCE_NONE;
@@ -37,6 +37,8 @@ public class Notify extends DelegationService {
     public boolean onNotifyNotificationWithChannel(@NonNull String tag, int id, @NonNull Notification n, @NonNull String name) {
         NotificationManager m = channel(this);
         if (!on(m)) return false;
+        /* 태그 끝에 특보 번호가 들어 있음. 앱이 직접 확인해 이미 울린 특보면 조용히 넘김 */
+        if (Watch.seenTag(this, tag.replaceAll("[^0-9a-zA-Z]", ""))) return true;
         if (Build.VERSION.SDK_INT >= 26) n = Notification.Builder.recoverBuilder(this, n).setChannelId(ID).build();
         m.notify(tag, id, n);
         return true;

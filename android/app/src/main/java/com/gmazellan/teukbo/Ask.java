@@ -36,6 +36,14 @@ public class Ask extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         Notify.channel(this);
+        Uri u = getIntent().getData();
+        if (u != null && "kick".equals(u.getHost())) {   /* 시험 알림: 번호만 받고 문구는 서버에서 가져옵니다 */
+            int t = -1;
+            try { t = Integer.parseInt(u.getQueryParameter("t")); } catch (Exception e) { /* 번호가 없으면 실제 확인 */ }
+            if ("1".equals(u.getQueryParameter("s"))) Watch.after(this, 5000, Math.max(t, 0)); else Watch.now(this, t);
+            finish();
+            return;
+        }
         if (state != null) { away = state.getBoolean("away"); return; }
         if (on()) done();
         else if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 1);
